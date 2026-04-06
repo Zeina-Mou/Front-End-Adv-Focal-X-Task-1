@@ -4,7 +4,7 @@ A client-side library management application built with HTML, CSS, and TypeScrip
 
 ## Repository
 
-`task 1 adv`
+`Front-End-Adv-Focal X-Task-1`
 
 
 ## Project Structure
