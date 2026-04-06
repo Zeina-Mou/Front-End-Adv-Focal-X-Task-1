@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-book fa-xl" style="color: rgb(116, 192, 252);"></i></span>
+                <div>
+                    <h1 class="brand-title">Digital Library</h1>
+                    <p class="brand-sub">Library Management System</p>
+                </div>
+            </div>
+            <button class="btn-add-book" id="openModalBtn">
+                <span class="btn-icon"><i class="fa-solid fa-plus fa-xs" style="color: rgb(116, 192, 252);"></i></span> Add Book
+            </button>
+        </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="controls-bar">
+        <div class="controls-inner">
+            <div class="search-wrap">
+                <span class="search-icon"><i class="fa-solid fa-magnifying-glass fa-sm" style="color: rgb(116, 192, 252);"></i></span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by title or author..." />
+            </div>
+            <div class="filter-wrap">
+                <span class="filter-icon"><i class="fa-regular fa-layer-group fa-sm" style="color: rgb(116, 192, 252); font-weight:600"></i></span>
+                <select id="categoryFilter" class="category-select">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+            <div class="stats-wrap">
+                <span class="stat-badge" id="totalBadge">0 Books</span>
+                <span class="stat-badge available" id="availBadge">0 Available</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Grid -->
+    <main class="books-section">
+        <div class="books-grid" id="booksGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none">
+            <div class="empty-icon"><i class="fa-solid fa-hourglass fa-sm" style="color: rgb(116, 192, 252);"></i></div>
+            <p>No books match your search</p>
+        </div>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Book</h2>
+                <button class="modal-close" id="closeModalBtn">+</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Book Title <span class="req">*</span></label>
+                    <input type="text" id="inputTitle" class="form-input" placeholder="Enter book title" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Author <span class="req">*</span></label>
+                    <input type="text" id="inputAuthor" class="form-input" placeholder="Enter author name" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category <span class="req">*</span></label>
+                    <input type="text" id="inputCategory" class="form-input"
+                        placeholder="e.g. Science, History, Literature..." />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="inputIsRef" class="form-checkbox" />
+                        Reference Book
+                    </label>
+                </div>
+                <div class="form-group ref-only" id="refGroup" style="display:none">
+                    <label class="form-label">Location Code <span class="req">*</span></label>
+                    <input type="text" id="inputLocation" class="form-input"
+                        placeholder="e.g. Floor 2 - Shelf 5" />
+                </div>
+                <div class="form-error" id="formError"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelBtn">Cancel</button>
+                <button class="btn-submit" id="submitBtn">Add Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
